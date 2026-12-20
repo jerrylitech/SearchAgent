@@ -54,7 +54,8 @@
     .brand { display: flex; align-items: center; justify-self: start; gap: 12px; text-decoration: none; }
     .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--ink); color: var(--ink); font: 700 .82rem/1 "Consolas", monospace; }
     .brand strong { display: block; font-family: "Constantia", "Iowan Old Style", Georgia, serif; font-size: 1.18rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
-    .nav { display: flex; justify-content: center; gap: 34px; }
+    .nav { display: flex; justify-content: center; gap: 24px; }
+    @media (max-width: 1100px) { .nav { display: none; } }
     .nav a { position: relative; color: var(--ink); font-family: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", "STSong", "SimSun", serif; font-size: .82rem; font-weight: 550; letter-spacing: 0; text-decoration: none; text-transform: none; }
     .nav a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; content: ""; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 250ms ease; }
     .nav a:hover::after, .nav a:focus-visible::after, .nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
@@ -137,8 +138,14 @@
         <span><strong>Jialiang Li's SearchAgent</strong></span>
       </a>
       <nav class="nav" aria-label="Project navigation">
-        <a href="#principles" data-en="Design" data-zh="设计">Design</a>
-        <a href="#loop" data-en="Implementation" data-zh="实现">Implementation</a>
+        <a href="#data" data-en="Data" data-zh="数据">Data</a>
+        <a href="#model" data-en="Model" data-zh="模型">Model</a>
+        <a href="#training" data-en="Training" data-zh="训练">Training</a>
+        <a href="#inference" data-en="Inference" data-zh="推理">Inference</a>
+        <a href="#harness" data-en="Harness" data-zh="Harness">Harness</a>
+        <a href="#eval" data-en="Eval" data-zh="评测">Eval</a>
+        <a href="#safety" data-en="Safety" data-zh="安全">Safety</a>
+        <a href="#ops" data-en="Ops" data-zh="运维">Ops</a>
       </nav>
       <div class="controls">
         <button class="control" type="button" data-language><span data-language-current="en">EN</span><span class="language-divider">/</span><span data-language-current="zh">中文</span></button>
@@ -201,35 +208,45 @@
         </div>
       </div>
       <div class="stages">
-        <article class="stage">
+        <article class="stage" id="data">
           <div class="stage-index">01 / DATA</div>
           <h3 data-en="Queries &amp; sources" data-zh="查询与数据源">Queries &amp; sources</h3>
           <p data-en="Queries, catalogs, documents, events, freshness metadata." data-zh="查询、商品、文档、事件与新鲜度元数据。">Queries, catalogs, documents, events, freshness metadata.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="model">
           <div class="stage-index">02 / MODELS</div>
           <h3 data-en="Retrieve &amp; reason" data-zh="召回与推理">Retrieve &amp; reason</h3>
           <p data-en="Query rewriting, hybrid retrieval, reranking, grounded synthesis." data-zh="查询改写、混合召回、重排与证据合成。">Query rewriting, hybrid retrieval, reranking, grounded synthesis.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="training">
           <div class="stage-index">03 / TRAINING</div>
           <h3 data-en="Learn relevance" data-zh="学习相关性">Learn relevance</h3>
           <p data-en="Preference pairs, relevance judgments, reward modeling." data-zh="偏好对、相关性标注与奖励建模。">Preference pairs, relevance judgments, reward modeling.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="inference">
           <div class="stage-index">04 / INFERENCE</div>
           <h3 data-en="Fast discovery" data-zh="低延迟发现">Fast discovery</h3>
           <p data-en="Low-latency recall, filtering, reranking and streaming answers." data-zh="低延迟召回、过滤、重排与流式回答。">Low-latency recall, filtering, reranking and streaming answers.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="harness">
           <div class="stage-index">05 / HARNESS</div>
           <h3 data-en="Search tools" data-zh="搜索工具链">Search tools</h3>
           <p data-en="Search APIs, index refreshes, freshness and policy tools." data-zh="搜索 API、索引刷新、新鲜度与策略工具。">Search APIs, index refreshes, freshness and policy tools.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="eval">
           <div class="stage-index">06 / EVAL</div>
           <h3 data-en="Measure usefulness" data-zh="衡量有效性">Measure usefulness</h3>
           <p data-en="Relevance, coverage, citation quality, latency, zero-result rate." data-zh="相关性、覆盖率、引用质量、延迟与无结果率。">Relevance, coverage, citation quality, latency, zero-result rate.</p>
+        </article>
+        <article class="stage" id="safety">
+          <div class="stage-index">07 / SAFETY</div>
+          <h3 data-en="Red-team the retrieval path" data-zh="红队演练检索链路">Red-team the retrieval path</h3>
+          <p data-en="Before release, red teams inject poisoned pages, SEO spam and prompt-injection payloads while blue teams verify ranking guards, citation checks and snippet sanitization." data-zh="上线前红队注入污染页面、SEO 垃圾与提示注入载荷，蓝队校验排序护栏、引用核对与摘要净化。">Before release, red teams inject poisoned pages, SEO spam and prompt-injection payloads while blue teams verify ranking guards, citation checks and snippet sanitization.</p>
+        </article>
+        <article class="stage" id="ops">
+          <div class="stage-index">08 / OPS</div>
+          <h3 data-en="Freshness and latency under watch" data-zh="新鲜度与延迟监控">Freshness and latency under watch</h3>
+          <p data-en="Index freshness, query-latency SLOs and ranker canaries roll out with automatic rollback on guardrail breach." data-zh="索引新鲜度、查询延迟 SLO 与排序器金丝雀发布，护栏越界自动回滚。">Index freshness, query-latency SLOs and ranker canaries roll out with automatic rollback on guardrail breach.</p>
         </article></div>
     </section>
   </main>
